@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>王国娟 · 弹性大头作品集</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@400;500;600;800&display=swap">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --bg-2:#111113;
+    --ink:#f5f5f6;
+    --muted:#9a9aa2;
+    --dim:#5b5b64;
+    --line:rgba(255,255,255,.08);
+    --accent:#ff6b5e;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans SC','Inter',-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,107,94,.35)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+  /* ---------- 导航 ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,5vw,56px);
+    mix-blend-mode:difference;
+  }
+  .nav .logo{font-weight:900;letter-spacing:.04em;font-size:15px}
+  .nav .links{display:flex;gap:28px}
+  .nav .links a{font-size:13px;color:rgba(255,255,255,.66);transition:color .2s}
+  .nav .links a:hover{color:#fff}
+
+  /* ---------- 首屏 ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding-top:40px;overflow:hidden;
+  }
+  .hero .name-wrap{
+    position:relative;width:100%;text-align:center;line-height:.86;
+    z-index:1;user-select:none;
+  }
+  .hero .name{
+    font-weight:900;letter-spacing:.02em;
+    font-size:clamp(76px,24vw,360px);
+    background:linear-gradient(180deg,#9ca3af 0%,#c7c9cf 42%,#f7f7f8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    white-space:nowrap;
+  }
+  .hero .name .suffix{
+    font-size:.32em;font-weight:500;vertical-align:super;letter-spacing:.14em;
+    background:none;-webkit-text-fill-color:var(--muted);color:var(--muted);margin-left:.08em;
+  }
+  .hero .avatar-stage{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-56%);
+    width:min(64vw,58vh);height:min(64vw,58vh);z-index:2;
+  }
+  .hero .avatar-stage canvas,#avatar-static{
+    width:100%;height:100%;display:block;touch-action:none;
+    -webkit-user-select:none;user-select:none;cursor:grab;
+  }
+  .hero .avatar-stage canvas:active{cursor:grabbing}
+  .hero .hint{
+    position:absolute;left:50%;bottom:22%;transform:translateX(-50%);
+    font-size:12px;color:var(--muted);letter-spacing:.2em;z-index:3;
+    transition:opacity .4s;white-space:nowrap;
+  }
+  .hero .intro-bl{
+    position:absolute;left:clamp(20px,5vw,56px);bottom:clamp(28px,7vh,64px);
+    max-width:340px;z-index:3;
+  }
+  .hero .intro-bl .lead{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .hero .intro-bl p{font-size:15px;line-height:1.7;color:#dcdce0}
+  .hero .contact-br{
+    position:absolute;right:clamp(20px,5vw,56px);bottom:clamp(28px,7vh,64px);z-index:3;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;border:1px solid var(--line);border-radius:999px;
+    font-size:14px;font-weight:500;background:rgba(255,255,255,.04);
+    transition:transform .16s ease,background .2s;
+  }
+  .btn:hover{background:rgba(255,255,255,.1)}
+  .btn:active{transform:scale(.97)}
+  .btn .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+  /* ---------- 滚动提示 ---------- */
+  .scroll-cue{
+    position:absolute;bottom:clamp(22px,4vh,32px);left:50%;transform:translateX(-50%);
+    z-index:3;width:1px;height:46px;background:rgba(255,255,255,.18);overflow:hidden;
+  }
+  .scroll-cue::after{
+    content:'';position:absolute;left:0;top:-40%;width:100%;height:40%;
+    background:#fff;animation:cue 1.8s ease-in-out infinite;
+  }
+  @keyframes cue{0%{top:-40%}60%,100%{top:110%}}
+
+  /* ---------- 通用节 ---------- */
+  section{padding:clamp(80px,12vh,150px) 0;position:relative}
+  .sec-label{font-size:12px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;margin-bottom:22px}
+  h2{font-size:clamp(32px,6vw,64px);font-weight:900;letter-spacing:-.01em;line-height:1.05}
+
+  /* ---------- 作品墙 ---------- */
+  .wall{padding:0;overflow:hidden}
+  .wall .row{display:flex;gap:18px;width:max-content;padding:10px 0;will-change:transform}
+  .wall .row.rev{animation-direction:reverse}
+  .wall .row .track{display:flex;gap:18px;animation:scrollX 38s linear infinite}
+  .wall .row.rev .track{animation-direction:reverse}
+  @keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .wall-item{
+    flex:0 0 auto;width:clamp(220px,24vw,340px);height:clamp(150px,18vw,230px);
+    border-radius:18px;padding:22px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:linear-gradient(135deg,var(--a),var(--b));
+  }
+  .wall-item .no{font-family:'Inter';font-weight:800;font-size:13px;opacity:.7}
+  .wall-item .t{font-size:22px;font-weight:800;letter-spacing:-.01em}
+  .wall-item .tag{align-self:flex-start;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.18)}
+
+  /* ---------- 介绍 ---------- */
+  .about p.char{display:inline-block;opacity:.14;filter:blur(4px);transition:opacity .5s,filter .5s}
+  .about p.char.on{opacity:1;filter:blur(0)}
+  .about .lead-big{font-size:clamp(22px,3.4vw,40px);font-weight:500;line-height:1.5;max-width:900px}
+
+  /* ---------- 服务 ---------- */
+  .svc{border-top:1px solid var(--line)}
+  .svc .item{
+    display:grid;grid-template-columns:80px 1fr 1fr;gap:20px;align-items:baseline;
+    padding:30px 0;border-bottom:1px solid var(--line);
+  }
+  .svc .item .no{font-family:'Inter';color:var(--dim);font-size:14px}
+  .svc .item .h{font-size:clamp(20px,2.6vw,30px);font-weight:700}
+  .svc .item .d{color:var(--muted);font-size:14px;line-height:1.7}
+
+  /* ---------- 项目卡片 ---------- */
+  .cards{position:relative;max-width:1000px;margin:0 auto}
+  .card{
+    position:sticky;top:96px;border-radius:var(--radius);padding:clamp(26px,5vw,54px);
+    background:linear-gradient(160deg,var(--a),var(--b));min-height:420px;
+    display:flex;flex-direction:column;justify-content:flex-end;gap:14px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);margin-bottom:24px;
+    transform-origin:top center;will-change:transform;
+  }
+  .card .no{font-family:'Inter';font-weight:800;font-size:14px;opacity:.7}
+  .card h3{font-size:clamp(30px,5vw,58px);font-weight:900;letter-spacing:-.02em}
+  .card p{max-width:560px;color:rgba(0,0,0,.6);font-size:15px;line-height:1.7}
+  .card .tag{font-size:12px;align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.14)}
+  .card .link{font-size:13px;font-weight:600;color:rgba(0,0,0,.72)}
+  .card .link:hover{color:#000}
+
+  /* ---------- 联系 ---------- */
+  .contact .big{
+    font-size:clamp(40px,9vw,120px);font-weight:900;letter-spacing:-.03em;line-height:1;
+    background:linear-gradient(180deg,#9ca3af,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .contact .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 40px;color:var(--muted)}
+  .contact .meta b{color:var(--ink);font-weight:600}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:768px){
+    .nav .links{display:none}
+    .hero .intro-bl{max-width:260px}
+    .hero .avatar-stage{width:min(82vw,46vh);height:min(82vw,46vh)}
+    .svc .item{grid-template-columns:44px 1fr;gap:8px 14px}
+    .svc .item .d{grid-column:2}
+    .card{top:84px;min-height:360px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .wall .track{animation:none}
+    .scroll-cue::after{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 头像素材（隐藏 img，供 WebGL 与静态回退使用）===== -->
+<img id="p-rest"     src="assets/portrait/rest.png"     alt="" crossorigin="anonymous" hidden>
+<img id="p-closed"   src="assets/portrait/closed.png"   alt="" crossorigin="anonymous" hidden>
+<img id="p-shock"    src="assets/portrait/shock.png"    alt="" crossorigin="anonymous" hidden>
+<img id="p-ouch"     src="assets/portrait/ouch.png"     alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_up"    src="assets/portrait/gaze_up.png"    alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_ur"    src="assets/portrait/gaze_ur.png"    alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_right" src="assets/portrait/gaze_right.png" alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_dr"    src="assets/portrait/gaze_dr.png"    alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_down"  src="assets/portrait/gaze_down.png"  alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_dl"    src="assets/portrait/gaze_dl.png"    alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_left"  src="assets/portrait/gaze_left.png"  alt="" crossorigin="anonymous" hidden>
+<img id="p-gaze_ul"    src="assets/portrait/gaze_ul.png"    alt="" crossorigin="anonymous" hidden>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <div class="logo">王国娟</div>
+  <div class="links" id="nav-links"></div>
+</nav>
+
+<!-- ===== 首屏 ===== -->
+<header class="hero" id="hero">
+  <div class="name-wrap"><h1 class="name" id="hero-name"></h1></div>
+  <div class="avatar-stage">
+    <canvas id="avatar-canvas"></canvas>
+    <img id="avatar-static" src="assets/portrait/rest.png" alt="头像" style="display:none">
+  </div>
+  <div class="hint" id="hint">拖一拖我的脸 · 眼睛会跟着你</div>
+  <div class="intro-bl">
+    <div class="lead" id="intro-lead"></div>
+    <p id="intro-short"></p>
+  </div>
+  <div class="contact-br"><a class="btn" href="#contact"><span class="dot"></span><span>联系我</span></a></div>
+  <div class="scroll-cue"></div>
+</header>
+
+<!-- ===== 作品墙 ===== -->
+<section class="wall" id="works">
+  <div class="row"><div class="track" id="wall-a"></div></div>
+  <div class="row rev"><div class="track" id="wall-b"></div></div>
+</section>
+
+<!-- ===== 介绍 ===== -->
+<section class="about wrap" id="about">
+  <div class="sec-label">About · 介绍</div>
+  <div class="lead-big" id="about-text"></div>
+</section>
+
+<!-- ===== 服务 ===== -->
+<section class="wrap" id="services">
+  <div class="sec-label">Services · 服务</div>
+  <h2>我能做的</h2>
+  <div class="svc" id="svc-list"></div>
+</section>
+
+<!-- ===== 项目卡片 ===== -->
+<section class="wrap" id="projects">
+  <div class="sec-label">Projects · 作品</div>
+  <h2 style="margin-bottom:40px">精选项目</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section class="contact wrap" id="contact">
+  <div class="sec-label">Contact · 联系</div>
+  <div class="big" id="contact-big"></div>
+  <div class="meta" id="contact-meta"></div>
+</section>
+
+<footer class="wrap">
+  <div>© 2026 王国娟</div>
+  <div>弹性大头 · 交互作品集</div>
+</footer>
+
+<script>
+/* =====================================================================
+ * 内容配置 —— 只改这里即可替换姓名、文案、作品与服务，无需改动渲染/交互代码
+ * ===================================================================== */
+const CONFIG = {
+  name: '王国娟',
+  nameSuffix: '作品集',
+  tagline: '交互设计作品集',
+  nav: [
+    { label: '作品', href: '#works' },
+    { label: '介绍', href: '#about' },
+    { label: '服务', href: '#services' },
+    { label: '联系', href: '#contact' }
+  ],
+  introLead: '你好，我是',
+  introShort: '一名关注新媒体与交互体验的设计学习者——用代码、动效与界面，把想法变成可被触碰的体验。',
+  about: '我喜欢把“弹性、反馈与沉浸感”放进作品里：从可拉扯的头像实验，到动态界面与交互原型，持续探索人如何与屏幕相处。下面的作品与文案均为占位内容，可在顶部配置中替换。',
+  services: [
+    { no: '01', title: '交互设计', desc: '从概念到可点击原型，梳理流程、反馈与手感。' },
+    { no: '02', title: '视觉设计', desc: '界面、排版与色彩，建立统一的视觉语言。' },
+    { no: '03', title: '动效与原型', desc: '弹性、转场与微交互的实现与调校。' },
+    { no: '04', title: '前端实现', desc: '用 WebGL 与网页技术把体验真正落地。' }
+  ],
+  works: [
+    { id: '01', title: '弹性头像', tag: 'WebGL', tone: ['#5f6c7a', '#14171b'] },
+    { id: '02', title: '交互原型', tag: '原型',  tone: ['#7a5f6c', '#1b1417'] },
+    { id: '03', title: '动态视觉', tag: '动效',  tone: ['#6c7a5f', '#151b14'] },
+    { id: '04', title: '界面设计', tag: 'UI',    tone: ['#5f727a', '#14191b'] },
+    { id: '05', title: '数据可视化', tag: '数据', tone: ['#6f5f7a', '#16141b'] },
+    { id: '06', title: '叙事体验', tag: '沉浸',  tone: ['#7a6a5f', '#1b1714'] }
+  ],
+  contact: {
+    big: '来聊聊',
+    email: 'you@example.com',
+    note: '邮箱为占位内容，请替换为你的真实联系方式'
+  }
+};
+
+/* 头像配置：bbox 与 64×64 alpha 掩码（用于判定是否点在脸上） */
+const PORTRAIT = {
+  keys: ['rest','closed','shock','ouch','gaze_up','gaze_ur','gaze_right','gaze_dr','gaze_down','gaze_dl','gaze_left','gaze_ul'],
+  GAZE_ORDER: ['gaze_up','gaze_ur','gaze_right','gaze_dr','gaze_down','gaze_dl','gaze_left','gaze_ul'],
+  bbox: { minU: 0.1680, minV: 0.0495, maxU: 0.8281, maxV: 0.9206 },
+  maskN: 64,
+  maskB64: 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+A8AAAAAAAD/fwAAAAAAgP//AAAAAADg//8DAAAAAPD//wcAAAAA+P//DwAAAAD8//8fAAAAAPz//z8AAAAA/v//PwAAAAD///9/AAAAAP////8AAACA/////wAAAID/////AQAAwP////8BAADA/////wEAAMD/////AwAAwP////8DAADg/////wMAAOD/////AwAA4P////8HAADg/////wcAAOD/////BwAA8P////8HAADw/////wcAAPD/////BwAA8P////8PAADw/////w8AAPD/////DwAA8P////8PAADw/////w8AAPD/////DwAA8P////8PAADw/////w8AAPD/////DwAA8P////8PAADg/////w8AAOD/////BwAA4P////8HAADg/////wcAAOD/////BwAA4P////8HAADg/////wcAAOD/////BwAA4P////8HAADg/////wcAAOD/////BwAA4P////4HAADgf/9//gcAAOB//B/+BwAA8H/4D/4HAADwfwAA/A8AAPA/AAD8DwAA+D8AAPwfAAD8HwAA+B8AAPgPAADwPwAA4AAAAMADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+};
+
+/* =====================================================================
+ * 页面渲染（全部来自 CONFIG）
+ * ===================================================================== */
+const $ = s => document.querySelector(s);
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+
+// 导航
+$('#nav-links').innerHTML = CONFIG.nav.map(n=>`<a href="${n.href}">${n.label}</a>`).join('');
+// 首屏姓名
+$('#hero-name').innerHTML = `${CONFIG.name}<span class="suffix">${CONFIG.nameSuffix}</span>`;
+$('#intro-lead').textContent = CONFIG.introLead;
+$('#intro-short').textContent = CONFIG.introShort;
+
+// 作品墙（两排反向，内容重复一次以无缝滚动）
+function wallItem(w){
+  const c = document.createElement('div');
+  c.className = 'wall-item';
+  c.style.setProperty('--a', w.tone[0]);
+  c.style.setProperty('--b', w.tone[1]);
+  c.innerHTML = `<span class="no">${w.id}</span><span class="t">${w.title}</span><span class="tag">${w.tag}</span>`;
+  return c;
+}
+function fillWall(trackId){
+  const track = $('#'+trackId);
+  const frag = document.createDocumentFragment();
+  for(let k=0;k<2;k++) CONFIG.works.forEach(w=>frag.appendChild(wallItem(w)));
+  track.appendChild(frag);
+}
+fillWall('wall-a'); fillWall('wall-b');
+
+// 介绍（逐字显现）
+(function(){
+  const box = $('#about-text');
+  const chars = [...CONFIG.about].map(ch=>`<span class="char">${ch===' '?'&nbsp;':ch}</span>`).join('');
+  box.innerHTML = chars;
+  const spans = [...box.querySelectorAll('.char')];
+  const io = new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){
+      spans.forEach((s,i)=>setTimeout(()=>s.classList.add('on'), i*18));
+      io.disconnect();
+    }
+  },{threshold:.35});
+  io.observe(box);
+})();
+
+// 服务
+$('#svc-list').innerHTML = CONFIG.services.map(s=>`
+  <div class="item">
+    <div class="no">${s.no}</div>
+    <div class="h">${s.title}</div>
+    <div class="d">${s.desc}</div>
+  </div>`).join('');
+
+// 项目卡片
+$('#cards').innerHTML = CONFIG.works.map((w,i)=>`
+  <div class="card" style="--a:${w.tone[0]};--b:${w.tone[1]};z-index:${10+i}">
+    <span class="no">${w.id}</span>
+    <h3>${w.title}</h3>
+    <p>作品说明占位，可在顶部 CONFIG 的 works 中替换为你的项目简介与链接。</p>
+    <span class="tag">${w.tag}</span>
+    <span class="link">查看详情 →</span>
+  </div>`).join('');
+
+// 联系
+$('#contact-big').textContent = CONFIG.contact.big;
+$('#contact-meta').innerHTML = `
+  <div>邮箱 <b>${CONFIG.contact.email}</b></div>
+  <div><b>${CONFIG.contact.note}</b></div>`;
+
+/* =====================================================================
+ * 弹性大头 · 原生 WebGL 头像引擎
+ * ===================================================================== */
+(function(){
+  const canvas = $('#avatar-canvas');
+  const staticImg = $('#avatar-static');
+  const hint = $('#hint');
+  const imgEls = {};
+  PORTRAIT.keys.forEach(k=>{ imgEls[k] = $('#p-'+k); });
+
+  // 解码 alpha 掩码
+  const raw = atob(PORTRAIT.maskB64);
+  const mask = new Uint8Array(PORTRAIT.maskN * PORTRAIT.maskN);
+  for(let i=0;i<raw.length;i++){
+    const b = raw.charCodeAt(i);
+    for(let k=0;k<8;k++){ mask[i*8+k] = (b>>k)&1; }
+  }
+  function hitTest(u,v){
+    if(u<0||u>1||v<0||v>1) return false;
+    const gx = Math.min(PORTRAIT.maskN-1, (u*PORTRAIT.maskN)|0);
+    const gy = Math.min(PORTRAIT.maskN-1, (v*PORTRAIT.maskN)|0);
+    return mask[gy*PORTRAIT.maskN+gx] === 1;
+  }
+
+  // 物理参数
+  const N = 96;                 // 细分，97×97 节点
+  const W = N+1, COUNT = W*W;
+  const WOBBLE = 2.3 * 2 * Math.PI;
+  const GAMMA = 2 * 0.14 * WOBBLE;
+  const COUPLING = 32;
+  const SUB_DT = 1/240;
+  const DRAG_RADIUS = 0.22;
+  const MAX_DISP = 0.24;
+
+  const disp = new Float32Array(COUNT*2);
+  const vel = new Float32Array(COUNT*2);
+  const restUV = new Float32Array(COUNT*2);
+
+  let gl = null, prog = null;
+  let bufUV = null, bufDisp = null, bufIdx = null, idxCount = 0;
+  let loc = {};
+  const texMap = {};
+
+  // 表情/眼神状态
+  let mx = 0, my = 0;             // 全局鼠标（CSS px）
+  let dragging = false;
+  let grabU = 0, grabV = 0, startU = 0, startV = 0;
+  let dragMag = 0;
+  let releaseT = 9e9, lastDragKey = 'shock';
+  let blinkNext = performance.now() + 1800;
+  let blinkEnd = 0;
+  let curKey = 'rest';
+  let crossKey = null, crossT0 = 0, CROSS_MS = 70;
+
+  // 红晕
+  let blush = { u:.5, v:.5, t:0, phase:'idle', peak:0 };
+
+  // 初始化静止 UV
+  for(let j=0;j<W;j++) for(let i=0;i<W;i++){
+    const o=(j*W+i)*2; restUV[o]=i/N; restUV[o+1]=j/N;
+  }
+
+  function compile(type, src){
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function buildProgram(){
+    const vs = compile(gl.VERTEX_SHADER, `
+      attribute vec2 a_uv;
+      attribute vec2 a_disp;
+      varying vec2 vUv;
+      void main(){
+        vUv = a_uv;
+        vec2 p = a_uv + a_disp;
+        gl_Position = vec4(p.x*2.0-1.0, 1.0-p.y*2.0, 0.0, 1.0);
+      }`);
+    const fs = compile(gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      varying vec2 vUv;
+      uniform sampler2D uTexA;
+      uniform sampler2D uTexB;
+      uniform float uMix;
+      uniform vec2 uBlushC;
+      uniform float uBlushT;
+      void main(){
+        vec4 ta = texture2D(uTexA, vUv);
+        vec4 tb = texture2D(uTexB, vUv);
+        vec4 t = mix(ta, tb, uMix);
+        float alpha = t.a;
+        vec3 base = t.rgb;
+        // 皮肤遮罩（颜色阈值）：排除深色头发、白色眼白牙齿
+        float skin = 0.0;
+        if(alpha > 0.02){
+          float r=t.r, g=t.g, b=t.b;
+          if(r > 0.28 && r > g && g > b && (r-b) > 0.07) skin = 1.0;
+        }
+        // 椭圆高斯红晕
+        vec2 d = (vUv - uBlushC) / vec2(0.085, 0.105);
+        float g = exp(-dot(d,d));
+        vec3 warm = vec3(1.0, 0.52, 0.46);
+        vec3 col = mix(base, warm, clamp(0.65 * g * uBlushT * skin, 0.0, 1.0));
+        gl_FragColor = vec4(col*alpha, alpha);   // 预乘 alpha
+      }`);
+    const p = gl.createProgram();
+    gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+    if(!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  function makeTexture(img){
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    return t;
+  }
+  function loadTexture(key){
+    if(texMap[key]) return texMap[key];
+    const img = imgEls[key];
+    if(img && img.complete && img.naturalWidth>0){ texMap[key] = makeTexture(img); }
+    return texMap[key] || null;
+  }
+
+  function resize(){
+    const dpr = Math.min(2, window.devicePixelRatio||1);
+    const css = canvas.getBoundingClientRect().width;
+    if(css <= 0) return;
+    const px = Math.round(css * dpr);
+    if(canvas.width !== px){ canvas.width = px; canvas.height = px; }
+  }
+
+  function init(){
+    resize();
+    gl = canvas.getContext('webgl', {alpha:true, premultipliedAlpha:false, antialias:true}) || canvas.getContext('experimental-webgl');
+    if(!gl){ throw new Error('WebGL 不可用'); }
+    Object.keys(texMap).forEach(k=>delete texMap[k]);   // 上下文恢复后清掉失效纹理
+    prog = buildProgram();
+    gl.useProgram(prog);
+
+    // 静态 UV buffer
+    bufUV = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufUV);
+    gl.bufferData(gl.ARRAY_BUFFER, restUV, gl.STATIC_DRAW);
+
+    // 动态位移 buffer
+    bufDisp = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufDisp);
+    gl.bufferData(gl.ARRAY_BUFFER, disp, gl.DYNAMIC_DRAW);
+
+    // 索引
+    const idx = new Uint16Array(N*N*6);
+    let p=0;
+    for(let j=0;j<N;j++) for(let i=0;i<N;i++){
+      const a=j*W+i, b=a+1, c=a+W, d=a+W+1;
+      idx[p++]=a; idx[p++]=b; idx[p++]=d;
+      idx[p++]=a; idx[p++]=d; idx[p++]=c;
+    }
+    bufIdx = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufIdx);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    idxCount = idx.length;
+
+    loc.uv = gl.getAttribLocation(prog, 'a_uv');
+    loc.disp = gl.getAttribLocation(prog, 'a_disp');
+    loc.texA = gl.getUniformLocation(prog, 'uTexA');
+    loc.texB = gl.getUniformLocation(prog, 'uTexB');
+    loc.mix = gl.getUniformLocation(prog, 'uMix');
+    loc.blushC = gl.getUniformLocation(prog, 'uBlushC');
+    loc.blushT = gl.getUniformLocation(prog, 'uBlushT');
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.DEPTH_TEST);
+
+    // 初始纹理
+    loadTexture('rest');
+    loadTexture('closed');
+    curKey = 'rest';
+    crossKey = null;
+    staticImg.style.display = 'none';
+  }
+
+  function physics(dt){
+    const k = WOBBLE*WOBBLE;
+    for(let j=0;j<W;j++){
+      const row = j*W;
+      for(let i=0;i<W;i++){
+        const idx = row+i, o=idx*2;
+        let su=0, sv=0, n=0;
+        if(i>0){ su+=disp[(idx-1)*2]; sv+=disp[(idx-1)*2+1]; n++; }
+        if(i<N){ su+=disp[(idx+1)*2]; sv+=disp[(idx+1)*2+1]; n++; }
+        if(j>0){ su+=disp[(idx-W)*2]; sv+=disp[(idx-W)*2+1]; n++; }
+        if(j<N){ su+=disp[(idx+W)*2]; sv+=disp[(idx+W)*2+1]; n++; }
+        const lu = su/n - disp[o], lv = sv/n - disp[o+1];
+        const ax = -k*disp[o]     - GAMMA*vel[o]     + COUPLING*lu;
+        const ay = -k*disp[o+1]   - GAMMA*vel[o+1]   + COUPLING*lv;
+        vel[o]   += ax*dt; vel[o+1] += ay*dt;
+        disp[o]  += vel[o]*dt; disp[o+1] += vel[o+1]*dt;
+      }
+    }
+  }
+
+  function applyDrag(du, dv){
+    // 限制最大位移并保留方向
+    const m = Math.hypot(du,dv);
+    if(m > MAX_DISP){ du = du/m*MAX_DISP; dv = dv/m*MAX_DISP; }
+    const r2 = DRAG_RADIUS*DRAG_RADIUS;
+    const iMin = Math.max(0, Math.floor((grabU - 2*DRAG_RADIUS)*N));
+    const iMax = Math.min(N, Math.ceil((grabU + 2*DRAG_RADIUS)*N));
+    const jMin = Math.max(0, Math.floor((grabV - 2*DRAG_RADIUS)*N));
+    const jMax = Math.min(N, Math.ceil((grabV + 2*DRAG_RADIUS)*N));
+    for(let j=jMin;j<=jMax;j++){
+      for(let i=iMin;i<=iMax;i++){
+        const idx=j*W+i, o=idx*2;
+        const dx=i/N-grabU, dy=j/N-grabV;
+        const d2 = dx*dx+dy*dy;
+        if(d2 > r2*9) continue;
+        const w = Math.exp(-d2/(2*r2));
+        disp[o]   += (du*w - disp[o])*0.55;
+        disp[o+1] += (dv*w - disp[o+1])*0.55;
+        vel[o] *= 0.72; vel[o+1] *= 0.72;
+      }
+    }
+  }
+
+  function gazeKey(){
+    const r = canvas.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const dx = mx-cx, dy = my-cy;
+    if(Math.hypot(dx,dy) < r.width*0.16) return 'rest';
+    const deg = (Math.atan2(dx,-dy)*180/Math.PI + 360)%360;
+    const sector = Math.round(deg/45)%8;
+    return PORTRAIT.GAZE_ORDER[sector];
+  }
+
+  function targetKey(){
+    if(dragging) return dragMag > 0.075 ? 'ouch' : 'shock';
+    if(releaseT < 0.35) return lastDragKey;
+    if(performance.now() < blinkEnd) return 'closed';
+    return gazeKey();
+  }
+
+  function setCrossfade(target){
+    if(target === curKey && !crossKey) return;
+    if(target === crossKey) return;
+    loadTexture(target);
+    if(!texMap[target]) return;
+    loadTexture(curKey);
+    crossKey = target; crossT0 = performance.now();
+  }
+
+  function updateTexture(now){
+    const t = targetKey();
+    setCrossfade(t);
+    if(crossKey){
+      let p = (now - crossT0)/CROSS_MS;
+      if(p >= 1){ curKey = crossKey; crossKey = null; }
+    }
+  }
+
+  function draw(){
+    const a = texMap[curKey];
+    if(!a) return;
+    const b = (crossKey && texMap[crossKey]) ? texMap[crossKey] : a;
+    const mix = crossKey ? Math.min(1, (performance.now()-crossT0)/CROSS_MS) : 0;
+
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.clearColor(0,0,0,0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufDisp);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, disp);
+    gl.enableVertexAttribArray(loc.disp);
+    gl.vertexAttribPointer(loc.disp, 2, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufUV);
+    gl.enableVertexAttribArray(loc.uv);
+    gl.vertexAttribPointer(loc.uv, 2, gl.FLOAT, false, 0, 0);
+
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a); gl.uniform1i(loc.texA, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b); gl.uniform1i(loc.texB, 1);
+    gl.uniform1f(loc.mix, mix);
+    gl.uniform2f(loc.blushC, blush.u, blush.v);
+    gl.uniform1f(loc.blushT, blush.t);
+
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufIdx);
+    gl.drawElements(gl.TRIANGLES, idxCount, gl.UNSIGNED_SHORT, 0);
+  }
+
+  /* ---- 输入 ---- */
+  function canvasUV(e){
+    const r = canvas.getBoundingClientRect();
+    return { u:(e.clientX-r.left)/r.width, v:(e.clientY-r.top)/r.height };
+  }
+  canvas.addEventListener('pointerdown', e=>{
+    const uv = canvasUV(e);
+    if(!hitTest(uv.u, uv.v)) return;
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    dragging = true;
+    grabU = startU = uv.u; grabV = startV = uv.v;
+    dragMag = 0;
+    blush.u = uv.u; blush.v = uv.v; blush.phase='drag';
+    hint.style.opacity = 0;
+  });
+  canvas.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    const uv = canvasUV(e);
+    grabU = uv.u; grabV = uv.v;
+    dragMag = Math.hypot(uv.u-startU, uv.v-startV);
+    blush.u = uv.u; blush.v = uv.v;
+  });
+  function release(e){
+    if(!dragging) return;
+    dragging = false;
+    releaseT = 0;
+    lastDragKey = dragMag > 0.075 ? 'ouch' : 'shock';
+    blush.phase = 'release';
+  }
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('lostpointercapture', release);
+  window.addEventListener('blur', release);
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) release(); });
+
+  window.addEventListener('pointermove', e=>{ mx=e.clientX; my=e.clientY; }, {passive:true});
+  window.addEventListener('resize', resize);
+
+  /* ---- 红晕状态机 ---- */
+  let releaseAt = 0;
+  function updateBlush(dt){
+    if(blush.phase==='drag'){
+      blush.t += (0.7 - blush.t)*0.12;
+      blush.peak = blush.t;
+    } else if(blush.phase==='release'){
+      if(releaseAt===0) releaseAt = performance.now();
+      const el = (performance.now()-releaseAt)/1000;
+      if(el < 1.0){ blush.t = Math.max(blush.t, blush.peak); }      // 回位接近峰值，停留约1s
+      else if(el < 5.5){ blush.t = blush.peak * Math.max(0, 1-(el-1.0)/4.5); }  // 4.5s 消退
+      else { blush.t = 0; blush.phase='idle'; releaseAt=0; }
+    }
+  }
+
+  /* ---- 主循环 ---- */
+  let last = performance.now(), acc = 0, settled = false;
+  function frame(now){
+    let dt = (now-last)/1000; last = now;
+    if(dt > 0.05) dt = 0.05; if(dt < 0) dt = 0;
+
+    // 物理子步
+    if(dragging){ acc += dt; while(acc >= SUB_DT){ physics(SUB_DT); acc -= SUB_DT; } applyDrag(grabU-startU, grabV-startV); }
+    else { acc += dt; while(acc >= SUB_DT){ physics(SUB_DT); acc -= SUB_DT; } }
+
+    releaseT += dt;
+    updateBlush(dt);
+    // 眨眼
+    if(!dragging && performance.now() >= blinkNext){ blinkEnd = performance.now()+120; blinkNext = performance.now()+2200+Math.random()*3200; }
+
+    updateTexture(now);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  /* ---- 启动与 WebGL 容错 ---- */
+  let running = false;
+  function start(){
+    try{
+      init();
+      if(!running){ running = true; last = performance.now(); requestAnimationFrame(frame); }
+    }catch(err){
+      console.warn('头像引擎降级为静态图：', err);
+      canvas.style.display = 'none';
+      staticImg.style.display = 'block';
+      hint.textContent = '拖一拖我的脸 · 眼睛会跟着你';
+    }
+  }
+  canvas.addEventListener('webglcontextlost', e=>{
+    e.preventDefault();
+    canvas.style.display='none'; staticImg.style.display='block';
+  }, false);
+  canvas.addEventListener('webglcontextrestored', ()=>{ start(); }, false);
+
+  // 预载非必需纹理（空闲时）
+  let preloaded = 0;
+  function preloadRest(){
+    const needed = ['closed','shock','ouch',...PORTRAIT.GAZE_ORDER];
+    const t = setTimeout(()=>{
+      if(preloaded < needed.length){ loadTexture(needed[preloaded]); preloaded++; preloadRest(); }
+      else clearTimeout(t);
+    }, 120);
+  }
+  start();
+  setTimeout(preloadRest, 1500);
+})();
+
+/* =====================================================================
+ * 项目卡片：桌面滚动叠放 + 前卡轻微缩小；手机纵向
+ * ===================================================================== */
+(function(){
+  const cards = [...document.querySelectorAll('.card')];
+  const mq = window.matchMedia('(min-width: 769px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function update(){
+    if(!mq.matches || reduced.matches){ cards.forEach(c=>c.style.transform=''); return; }
+    const vh = innerHeight;
+    cards.forEach((c,i)=>{
+      const r = c.getBoundingClientRect();
+      // 距离顶部越近，越“完整”；被后卡覆盖时轻微缩小
+      const p = Math.min(1, Math.max(0, (r.top + r.height/2) / vh));
+      const scale = 1 - (1-p)*0.05;
+      c.style.transform = `scale(${scale.toFixed(3)})`;
+    });
+  }
+  window.addEventListener('scroll', ()=>{ requestAnimationFrame(update); }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
